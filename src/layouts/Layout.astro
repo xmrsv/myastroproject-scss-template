@@ -1,0 +1,30 @@
+---
+import { Font } from "astro:assets";
+import '@styles/global.scss';
+
+interface Props {
+    page_title: string;
+    page_description?: string;
+}
+
+const { page_title, page_description = "" } = Astro.props;
+---
+
+<!doctype html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta
+            name="description"
+            content={page_description.trim()
+                ? page_description
+                : "Sin descripción disponible"}
+        />
+        <Font cssVariable="--font-inter" />
+        <title>{page_title}</title>
+    </head>
+    <body>
+        <slot />
+    </body>
+</html>
